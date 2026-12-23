@@ -142,6 +142,10 @@ legend { font-weight: 600; font-size: 1.25rem; margin-bottom: 18px; }
 .balao { margin: 16px 0 20px; padding: 18px 20px; min-height: 132px; border-radius: 22px 22px 6px 22px; background: #fff; white-space: pre-line; overflow-wrap: anywhere; }
 .nota { margin-top: 14px; font-size: .9375rem; color: var(--tinta-suave); }
 .depois { margin-top: 20px; display: grid; gap: 12px; justify-items: start; }
+.referencia { margin-top: 16px; font-weight: 600; font-size: .9375rem; }
+.referencia + .nota { margin-top: 8px; }
+.limpar { min-height: 44px; margin-top: 4px; padding: 0; border: 0; background: none; color: var(--magenta-escuro); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* Títulos das demais seções */
 .vitrine h2, .festas h2, .lojas h2, .duvidas h2, .final h2 { font-size: clamp(2.1rem, 4.4vw, 3.75rem); line-height: 1.03; }
 .botao-claro { background: var(--papel); border-color: var(--papel); color: var(--magenta-escuro); }
@@ -165,6 +169,30 @@ legend { font-weight: 600; font-size: 1.25rem; margin-bottom: 18px; }
 }
 @keyframes subir { from { transform: translateY(48px); } }
 
+/* Fotos que ampliam: o botão cobre a foto e o ícone no canto avisa */
+.item-arco { position: relative; }
+.ampliar { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-end; width: 100%; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: zoom-in; }
+.ampliar svg { width: 36px; height: 36px; margin: 10px; padding: 9px; border-radius: 50%; background: var(--papel); fill: none; stroke: var(--magenta-escuro); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--saida); }
+.ampliar:active svg { transform: scale(.86); }
+.ampliar:focus-visible { outline-offset: -6px; }
+
+.visor { width: min(94vw, 720px); max-height: 94svh; padding: 0; border: 0; border-radius: 28px; background: var(--papel); color: var(--tinta); }
+.visor::backdrop { background: rgb(58 15 50 / .82); }
+html:has(.visor[open]) { overflow: hidden; }
+.visor-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 22px; }
+.visor h2 { font-size: 1.125rem; font-weight: 600; letter-spacing: 0; }
+.visor-fechar { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--rosa-claro); cursor: pointer; }
+.visor-fechar svg { width: 20px; fill: none; stroke: var(--magenta-escuro); stroke-width: 2.4; stroke-linecap: round; }
+.visor-foto { overflow: auto; background: var(--rosa-claro); }
+.visor-foto img { width: auto; height: auto; max-width: 100%; max-height: 66svh; margin: 0 auto; cursor: zoom-in; }
+.visor-foto.perto img { width: 220%; max-width: none; max-height: none; cursor: zoom-out; }
+.visor-acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 14px; }
+.visor-acoes .botao { min-height: 48px; padding: 0 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .visor[open] { animation: surgir .35s var(--saida); }
+}
+@keyframes surgir { from { opacity: 0; transform: scale(.96); } }
+
 /* Festas: fundo escuro para as fotos acenderem */
 .festas { margin: 0 var(--margem); padding: clamp(64px, 8vw, 112px) clamp(16px, 3vw, 48px); border-radius: clamp(26px, 3vw, 44px); background: var(--tinta); color: var(--papel); text-align: center; }
 .secao-topo { margin-bottom: clamp(36px, 5vw, 56px); }
@@ -184,7 +212,8 @@ figure { margin: 0; }
 .lojas { display: grid; grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); align-items: center; max-width: 1240px; margin: 0 auto; padding: clamp(72px, 9vw, 128px) clamp(20px, 4vw, 40px); }
 .lojas-texto { padding-right: clamp(0px, 3vw, 40px); }
 .lojas p { margin: 18px 0 30px; color: var(--tinta-suave); font-size: 1.1875rem; max-width: 34ch; }
-.lojas > img { width: 100%; height: auto; border-radius: 50% 50% 22px 22px / 40% 40% 22px 22px; }
+.foto-loja { position: relative; display: block; overflow: hidden; border-radius: 50% 50% 22px 22px / 40% 40% 22px 22px; }
+.foto-loja img { width: 100%; height: auto; }
 
 /* Dúvidas */
 .duvidas { max-width: 860px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px) clamp(72px, 9vw, 128px); }
@@ -267,6 +296,7 @@ figure { margin: 0; }
   .festas figure { min-height: 0; }
   .festa-larga, .festa-meia, .festa-alta { grid-column: auto; grid-row: auto; aspect-ratio: 4 / 3; }
   .festa-alta { aspect-ratio: 4 / 4.6; }
+  html { scroll-padding-bottom: 88px; }
   .barra { display: inline-flex; position: fixed; z-index: 9; left: 16px; right: 16px; bottom: max(14px, env(safe-area-inset-bottom)); box-shadow: 0 10px 28px -8px rgb(58 15 50 / .55); }
 }
 @media (max-width: 440px) {

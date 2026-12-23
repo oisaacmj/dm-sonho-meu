@@ -171,11 +171,63 @@
   }
   const linkWhatsApp = () => `https://wa.me/${DM.whatsapp}?text=${encodeURIComponent(montarMensagem())}`;
 
+  /* ---------- Barra fixa do celular ---------- */
+  const visiveis = new Set();
+  let vigiando = false;
+  function atualizarBarra() {
+    if (!vigiando) return;
+    const barra = $("barra");
+    const pronto = escolhidas().length > 0;
+    // Some onde já há um botão na tela. No montador, só aparece depois da primeira peça.
+    barra.hidden = [...visiveis].some((el) => el.id !== "pedido" || !pronto);
+    barra.textContent = pronto ? "Enviar pedido pelo WhatsApp" : "Montar meu pedido";
+    if (pronto) barra.setAttribute("role", "button");
+    else barra.removeAttribute("role");
+  }
+
+  /* ---------- Pedido guardado só neste aparelho ---------- */
+  const CHAVE = "dm-pedido";
+  const PRAZO = 7 * 24 * 60 * 60 * 1000;
+  let apagado = null;
+  const retrato = () => ({ campos: { ...pedido }, pecas: escolhidas().map((p) => p.nome) });
+  const vazio = (r) => !r.pecas.length && !Object.values(r.campos).some((v) => v.trim());
+  function atualizarLimpar() {
+    $("limpar").hidden = !apagado && vazio(retrato());
+    $("limpar").textContent = apagado ? "Desfazer" : "Limpar pedido";
+  }
+  function salvar() {
+    const r = retrato();
+    try {
+      if (vazio(r)) localStorage.removeItem(CHAVE);
+      else localStorage.setItem(CHAVE, JSON.stringify({ ...r, quando: Date.now() }));
+    } catch {} // navegação privada ou armazenamento bloqueado: o site segue sem guardar
+    apagado = null;
+    atualizarLimpar();
+  }
+  function recuperar() {
+    try {
+      const r = JSON.parse(localStorage.getItem(CHAVE));
+      if (r && Date.now() - r.quando < PRAZO) return r;
+      localStorage.removeItem(CHAVE);
+    } catch {}
+    return null;
+  }
+  function aplicar(r) {
+    Object.keys(pedido).forEach((k) => (pedido[k] = typeof r.campos?.[k] === "string" ? r.campos[k] : ""));
+    campos.forEach((c) => (c.value = pedido[c.dataset.campo]));
+    caixas.forEach((c) => (c.checked = !!r.pecas?.includes(DM.pecas[c.value].nome)));
+    mostrarErro("pecas", "");
+    mostrarErro("data", "");
+    adaptarCampos();
+    atualizarMensagem();
+  }
+
   function atualizarMensagem() {
     $("mensagem").textContent = montarMensagem();
     // Com uma peça escolhida, o recado já pode ir: o laço dá um aperto.
     $("recado").classList.toggle("pronto", escolhidas().length > 0);
     document.querySelectorAll("[data-whatsapp]").forEach((a) => (a.href = linkWhatsApp()));
+    atualizarBarra();
   }
 
   /* ---------- Eventos ---------- */
@@ -193,6 +245,7 @@
       }
       if (chave === "data") mostrarErro("data", "");
       atualizarMensagem();
+      salvar();
     })
   );
 
@@ -207,6 +260,7 @@
       mostrarErro("pecas", "");
       adaptarCampos();
       atualizarMensagem();
+      salvar();
     })
   );
 
@@ -217,14 +271,73 @@
 
   /* "Quero uma assim": marca a peça no montador e leva até ele. */
   const rolar = (alvo) => alvo.scrollIntoView({ behavior: semMovimento.matches ? "auto" : "smooth" });
-  document.querySelectorAll("[data-peca]").forEach((botao) =>
-    botao.addEventListener("click", () => {
-      const caixa = caixas.find((c) => DM.pecas[c.value].nome === botao.dataset.peca);
-      if (caixa && !caixa.checked) caixa.click();
-      rolar($("form-pedido"));
-      (caixa || caixas[0]).focus({ preventScroll: true });
-    })
-  );
+  function pedir(peca) {
+    const caixa = caixas.find((c) => DM.pecas[c.value].nome === peca);
+    if (caixa && !caixa.checked) caixa.click();
+    rolar($("form-pedido"));
+    (caixa || caixas[0]).focus({ preventScroll: true });
+  }
+  document.querySelectorAll("[data-peca]").forEach((botao) => botao.addEventListener("click", () => pedir(botao.dataset.peca)));
+
+  /* ---------- Fotos ampliadas ---------- */
+  const visor = $("visor");
+  if (visor.showModal) {
+    const moldura = $("visor-foto");
+    const grande = $("visor-img");
+    const setas = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
+    let pecaAberta = "";
+
+    function afastar() {
+      moldura.classList.remove("perto");
+      moldura.style.height = "";
+      $("visor-zoom").textContent = "Aproximar";
+    }
+    // Aproxima no ponto tocado; arrastando o dedo, a pessoa percorre a foto.
+    function alternarZoom(e) {
+      if (moldura.classList.contains("perto")) return afastar();
+      const r = grande.getBoundingClientRect();
+      const noPonto = e?.target === grande;
+      const x = noPonto ? (e.clientX - r.left) / r.width : 0.5;
+      const y = noPonto ? (e.clientY - r.top) / r.height : 0.5;
+      moldura.style.height = moldura.offsetHeight + "px";
+      moldura.classList.add("perto");
+      moldura.scrollLeft = grande.offsetWidth * x - moldura.clientWidth / 2;
+      moldura.scrollTop = grande.offsetHeight * y - moldura.clientHeight / 2;
+      $("visor-zoom").textContent = "Afastar";
+    }
+
+    document.querySelectorAll(".item-arco, .festas figure, .foto-loja").forEach((quadro) => {
+      const foto = quadro.querySelector("img");
+      const item = quadro.closest(".item");
+      const festa = quadro.closest(".festas");
+      const titulo = item ? item.querySelector("h3").textContent : festa ? quadro.querySelector("figcaption").textContent : "Balões para loja";
+      const peca = item ? item.querySelector("[data-peca]").dataset.peca : festa ? "Decoração da festa" : "Balões para loja";
+      const acao = item ? "Quero uma assim" : festa ? "Orçar minha decoração" : "Orçar para minha loja";
+      const botao = document.createElement("button");
+      botao.type = "button";
+      botao.className = "ampliar";
+      botao.setAttribute("aria-label", "Ampliar foto: " + (item || festa ? titulo : foto.alt));
+      botao.innerHTML = setas;
+      botao.addEventListener("click", () => {
+        grande.src = foto.currentSrc || foto.src;
+        grande.alt = foto.alt;
+        $("visor-titulo").textContent = titulo;
+        $("visor-pedir").textContent = acao;
+        pecaAberta = peca;
+        visor.showModal();
+      });
+      quadro.append(botao);
+    });
+
+    grande.addEventListener("click", alternarZoom);
+    $("visor-zoom").addEventListener("click", alternarZoom);
+    $("visor-pedir").addEventListener("click", () => {
+      visor.close();
+      pedir(pecaAberta);
+    });
+    visor.addEventListener("click", (e) => e.target === visor && visor.close()); // toque fora fecha
+    visor.addEventListener("close", afastar);
+  }
 
   /* Arcos sobem ao entrar na tela. Sem JavaScript, já aparecem no lugar. */
   if ("IntersectionObserver" in window) {
@@ -234,14 +347,35 @@
       observador.disconnect();
     }, { threshold: 0.2 }).observe($("vitrine-lista"));
 
-    /* Barra do celular: some onde já existe um botão de pedido na tela. */
-    const visiveis = new Set();
     const guarda = new IntersectionObserver((entradas) => {
       entradas.forEach((e) => visiveis[e.isIntersecting ? "add" : "delete"](e.target));
-      $("barra").hidden = visiveis.size > 0;
+      vigiando = true;
+      atualizarBarra();
     });
-    document.querySelectorAll(".abertura, .pedido, .final, .rodape").forEach((el) => guarda.observe(el));
+    document.querySelectorAll(".abertura, .pedido, .final, .rodape, #form-pedido [type=submit]").forEach((el) => guarda.observe(el));
   }
+
+  $("barra").addEventListener("click", (e) => {
+    if (!escolhidas().length) return; // sem peça, o link só leva ao montador
+    e.preventDefault();
+    $("form-pedido").requestSubmit();
+  });
+
+  $("limpar").addEventListener("click", () => {
+    if (apagado) {
+      aplicar(apagado);
+      salvar();
+      $("aviso-limpar").textContent = "Pedido de volta.";
+      return;
+    }
+    const antes = retrato();
+    aplicar({ campos: {}, pecas: [] });
+    salvar();
+    apagado = antes;
+    atualizarLimpar();
+    $("depois").hidden = true;
+    $("aviso-limpar").textContent = "Pedido apagado.";
+  });
 
   $("form-abertura").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -272,6 +406,8 @@
     }
     $("depois").hidden = false;
     window.open(linkWhatsApp(), "_blank", "noopener");
+    // Enviado pela barra: mostra o recado, onde está a saída caso o WhatsApp não abra.
+    if (!e.submitter) $("recado").scrollIntoView({ block: "center", behavior: semMovimento.matches ? "auto" : "smooth" });
   });
 
   $("copiar").addEventListener("click", async () => {
@@ -287,8 +423,13 @@
   /* ---------- Início ---------- */
   $("data").min = hojeISO();
   campos.forEach((c) => { if (c.value) pedido[c.dataset.campo] = c.value; });
-  adaptarCampos();
-  atualizarMensagem();
+  const salvo = recuperar();
+  if (salvo) aplicar(salvo);
+  else {
+    adaptarCampos();
+    atualizarMensagem();
+  }
+  atualizarLimpar();
   document.fonts?.ready.then(ajustarNome);
   addEventListener("resize", ajustarNome);
   escreverExemplo();

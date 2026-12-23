@@ -169,7 +169,10 @@
           <h3 id="recado-titulo">Seu recado para a DM</h3>
           <p class="balao" id="mensagem"></p>
           <button class="botao botao-cheio" type="submit">Enviar pelo WhatsApp</button>
-          <p class="nota">O WhatsApp abre com o texto pronto, e você confere antes de enviar. Este site não guarda seus dados.</p>
+          <p class="referencia">Tem uma foto de referência? Envie o recado e depois anexe a imagem na mesma conversa.</p>
+          <p class="nota">O WhatsApp abre com o texto pronto, e você confere antes de enviar. O que você preencheu fica salvo só neste aparelho, por 7 dias.</p>
+          <button class="limpar" type="button" id="limpar" hidden>Limpar pedido</button>
+          <p class="so-leitor" id="aviso-limpar" role="status"></p>
           <div class="depois" id="depois" hidden>
             <p>O WhatsApp não abriu? Copie o recado e envie para <strong id="telefone"></strong>.</p>
             <button class="botao botao-linha" type="button" id="copiar">Copiar recado</button>
@@ -212,8 +215,8 @@
       <p>Decoração de frente de loja e de ações comerciais com balões nas cores da marca.</p>
       <button class="botao" type="button" data-peca="Balões para loja">Orçar para minha loja</button>
     </div>
-    <img src="imagens/loja-arco.jpg" width="720" height="900" loading="lazy" alt="Arco de balões azuis e amarelos em volta de um painel dentro de uma loja">
-    <img src="imagens/loja-quiosque.jpg" width="720" height="900" loading="lazy" alt="Colunas de balões dourados e prateados em um quiosque de shopping">
+    <span class="foto-loja"><img src="imagens/loja-arco.jpg" width="720" height="900" loading="lazy" alt="Arco de balões azuis e amarelos em volta de um painel dentro de uma loja"></span>
+    <span class="foto-loja"><img src="imagens/loja-quiosque.jpg" width="720" height="900" loading="lazy" alt="Colunas de balões dourados e prateados em um quiosque de shopping"></span>
   </section>
 
   <section class="duvidas" id="duvidas" aria-labelledby="duvidas-titulo">
@@ -240,6 +243,18 @@
 </footer>
 
 <a class="botao barra" id="barra" href="#pedido" hidden>Montar meu pedido</a>
+
+<dialog class="visor" id="visor" aria-labelledby="visor-titulo">
+  <form class="visor-topo" method="dialog">
+    <h2 id="visor-titulo"></h2>
+    <button class="visor-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+  <div class="visor-foto" id="visor-foto"><img id="visor-img" alt=""></div>
+  <div class="visor-acoes">
+    <button class="botao" type="button" id="visor-pedir"></button>
+    <button class="botao botao-linha" type="button" id="visor-zoom">Aproximar</button>
+  </div>
+</dialog>
 
 <script src="js/config.js"></script>
 <script src="js/pedido.js"></script>
