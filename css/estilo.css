@@ -23,7 +23,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; } /* sem o retângulo azul do Android; o toque responde nos :active */
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.5 var(--letra); accent-color: var(--magenta); caret-color: var(--magenta); overflow-x: clip; }
 ::selection { background: var(--magenta); color: #fff; }
 h1, h2, h3, p, fieldset, legend, dl, dd { margin: 0; padding: 0; border: 0; }
@@ -52,6 +52,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .menu nav { display: flex; gap: 26px; margin-left: auto; }
 .menu nav a { padding: 10px 0; white-space: nowrap; text-decoration: none; font-weight: 500; }
 .menu nav a:hover { color: var(--magenta); text-decoration: underline; }
+.menu nav a:active, .rodape a:active, .marca:active { color: var(--lilas); }
 
 /* Abertura */
 .abertura { position: relative; margin: var(--margem); padding: 128px var(--dentro) 56px; min-height: min(100svh - 2 * var(--margem), 860px); border-radius: clamp(26px, 3vw, 44px); background: var(--rosa); overflow: hidden; display: grid; grid-template: "texto cena" 1fr "campos cena" 1fr / minmax(0, 1.02fr) minmax(0, 1fr); column-gap: clamp(24px, 4vw, 72px); }
@@ -119,6 +120,7 @@ legend { font-weight: 600; font-size: 1.25rem; margin-bottom: 18px; }
 .peca-duvida svg { width: 66%; }
 .peca:hover .peca-arco { transform: translateY(-4px); }
 .peca:hover img { transform: scale(1.05); }
+.peca:active .peca-arco { transform: scale(.96); transition-duration: .1s; }
 .peca input:checked + .peca-arco { box-shadow: 0 0 0 4px var(--papel), 0 0 0 8px var(--magenta); }
 .peca input:focus-visible + .peca-arco { outline: 3px solid var(--tinta); outline-offset: 10px; }
 .peca-nome { font-size: .9375rem; padding: 5px 8px; border-radius: 999px; transition: background-color .25s, color .25s; }
@@ -192,6 +194,7 @@ figure { margin: 0; }
 .duvidas summary::-webkit-details-marker { display: none; }
 .duvidas summary::after { content: ""; flex: none; width: 10px; height: 10px; border: solid var(--magenta); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); transition: transform .3s var(--saida); }
 .duvidas details[open] summary::after { transform: rotate(225deg); }
+.duvidas summary:active { background: var(--rosa); }
 .duvidas details p { padding: 0 24px 22px; max-width: 62ch; color: var(--tinta-suave); }
 
 /* Fechamento e rodapé */
