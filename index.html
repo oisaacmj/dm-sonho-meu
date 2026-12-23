@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DM Sonho Meu | Papelaria personalizada e decoração de festas em Marabá</title>
+<meta name="description" content="Caixinhas, lembrancinhas, topos de bolo e decoração de festa feitos sob encomenda em Marabá-PA. Monte seu pedido e envie pelo WhatsApp.">
+<meta name="theme-color" content="#F9BEDD">
+<!-- PRÉVIA para aprovação: pede aos buscadores que não listem a página. REMOVER na publicação final. -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="DM Sonho Meu">
+<meta property="og:description" content="A festa começa pelo nome. Monte seu pedido e envie pelo WhatsApp.">
+<!-- AO PUBLICAR: trocar pelo endereço completo (https://...), senão a prévia não aparece no WhatsApp. -->
+<meta property="og:image" content="imagens/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Etiqueta com laço e a frase A festa começa pelo nome, ao lado de caixinhas personalizadas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="imagens/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="imagens/icone-180.png">
+<link rel="preload" href="assets/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#pedido">Ir para o pedido</a>
+
+<header class="menu">
+  <a class="marca" href="#inicio">DM Sonho Meu</a>
+  <nav aria-label="Principal">
+    <a href="#pecas">Peças</a>
+    <a href="#festas">Festas</a>
+    <a href="#duvidas">Dúvidas</a>
+    <a href="#pedido">Montar meu pedido</a>
+  </nav>
+  <a class="botao botao-menor" data-whatsapp href="https://wa.me/5594984119255" target="_blank" rel="noopener">WhatsApp</a>
+</header>
+
+<main>
+  <section class="abertura" id="inicio" aria-labelledby="titulo">
+    <div class="abertura-texto">
+      <h1 id="titulo">A festa começa pelo nome.</h1>
+      <p>Caixinhas, lembrancinhas, topos de bolo e decoração feitos sob encomenda, em Marabá.</p>
+    </div>
+
+    <div class="cena">
+      <div class="arco">
+        <img src="imagens/abertura-dinossauro.jpg" width="930" height="1182" fetchpriority="high"
+             alt="Caixinhas em formato de palmeira com dinossauro, personalizadas com o nome Nikolas Levi e 1 aninho">
+      </div>
+      <div class="laco" aria-hidden="true">
+        <span class="fita"></span>
+        <div class="pendurado" id="pendurado">
+          <span class="cordao"></span>
+          <div class="etiqueta"><div class="etiqueta-papel">
+            <span class="etiqueta-nome" id="etiqueta-nome">Nikolas</span>
+            <span class="etiqueta-idade" id="etiqueta-idade">1 aninho</span>
+          </div></div>
+        </div>
+        <svg class="no" viewBox="0 0 320 230">
+          <defs>
+            <linearGradient id="cetim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C565AE"/><stop offset=".45" stop-color="#9D3E86"/><stop offset="1" stop-color="#7E2B6A"/></linearGradient>
+            <linearGradient id="ponta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E2B6A"/><stop offset=".5" stop-color="#A9468F"/><stop offset="1" stop-color="#9D3E86"/></linearGradient>
+          </defs>
+          <g class="pontas" fill="url(#ponta)">
+            <path d="M150 92C140 130 116 164 78 196L108 197 116 226C148 196 168 150 170 98Z"/>
+            <path d="M170 92C180 130 204 164 242 196L212 197 204 226C172 196 152 150 150 98Z"/>
+          </g>
+          <g class="alca alca-e">
+            <path fill="url(#cetim)" d="M156 84C136 44 78 6 38 20 6 32 6 118 38 134 78 150 134 120 156 96Z"/>
+            <path fill="#6B2159" d="M134 82C112 60 74 42 54 50 38 58 40 96 56 104 78 112 112 102 134 92Z"/>
+            <path fill="none" stroke="#DB8CC9" stroke-width="3" stroke-linecap="round" d="M44 32C72 24 110 44 138 74"/>
+          </g>
+          <g class="alca alca-d">
+            <path fill="url(#cetim)" d="M164 84C184 44 242 6 282 20 314 32 314 118 282 134 242 150 186 120 164 96Z"/>
+            <path fill="#6B2159" d="M186 82C208 60 246 42 266 50 282 58 280 96 264 104 242 112 208 102 186 92Z"/>
+            <path fill="none" stroke="#DB8CC9" stroke-width="3" stroke-linecap="round" d="M276 32C248 24 210 44 182 74"/>
+          </g>
+          <path fill="url(#cetim)" d="M142 70C152 62 168 62 178 70 184 82 184 100 178 110 168 118 152 118 142 110 136 100 136 82 142 70Z"/>
+          <path fill="none" stroke="#6B2159" stroke-width="2.5" stroke-linecap="round" d="M152 76C149 86 149 96 152 105M167 74C170 84 170 97 167 107"/>
+        </svg>
+      </div>
+    </div>
+
+    <form class="abertura-campos" id="form-abertura" autocomplete="off">
+      <label class="campo campo-nome">Nome de quem faz a festa
+        <input type="text" data-campo="nome" maxlength="24" placeholder="Ex.: Nikolas" autocapitalize="words" enterkeyhint="next">
+      </label>
+      <label class="campo campo-idade">Idade
+        <input type="number" data-campo="idade" min="1" max="120" inputmode="numeric" placeholder="Ex.: 1">
+      </label>
+      <button class="botao" type="submit">Montar meu pedido</button>
+    </form>
+  </section>
+
+  <section class="vitrine" id="pecas" aria-labelledby="pecas-titulo">
+    <h2 id="pecas-titulo">Peças com o nome de quem comemora.</h2>
+    <ul class="vitrine-lista" id="vitrine-lista">
+      <li class="item" style="--i:0">
+        <span class="item-arco"><img src="imagens/vitrine-caixinha-laco.jpg" width="640" height="800" loading="lazy" alt="Caixinha decorada com laço azul de cetim e o nome Nikolas Levi"></span>
+        <h3>Caixinha com laço de cetim</h3>
+        <button class="botao botao-linha botao-menor" type="button" data-peca="Caixinhas" aria-label="Quero uma assim: Caixinha com laço de cetim">Quero uma assim</button>
+      </li>
+      <li class="item" style="--i:1">
+        <span class="item-arco"><img src="imagens/vitrine-sacolinha.jpg" width="640" height="800" loading="lazy" alt="Sacolinha kraft com laço amarelo e adesivo de dinossauros"></span>
+        <h3>Sacolinha com o tema</h3>
+        <button class="botao botao-linha botao-menor" type="button" data-peca="Sacolinhas" aria-label="Quero uma assim: Sacolinha com o tema">Quero uma assim</button>
+      </li>
+      <li class="item" style="--i:2">
+        <span class="item-arco"><img src="imagens/vitrine-giz-de-cera.jpg" width="720" height="900" loading="lazy" alt="Porta-giz de cera personalizado com dinossauros e o nome Nikolas Levi"></span>
+        <h3>Lembrancinha com giz de cera</h3>
+        <button class="botao botao-linha botao-menor" type="button" data-peca="Lembrancinhas" aria-label="Quero uma assim: Lembrancinha com giz de cera">Quero uma assim</button>
+      </li>
+      <li class="item" style="--i:3">
+        <span class="item-arco"><img src="imagens/vitrine-topo-de-bolo.jpg" width="640" height="864" loading="lazy" alt="Kit de topo de bolo com borboletas, flores e a palavra Parabéns"></span>
+        <h3>Topo de bolo</h3>
+        <button class="botao botao-linha botao-menor" type="button" data-peca="Topo de bolo" aria-label="Quero uma assim: Topo de bolo">Quero uma assim</button>
+      </li>
+      <li class="item" style="--i:4">
+        <span class="item-arco"><img src="imagens/vitrine-palmeira.jpg" width="640" height="800" loading="lazy" alt="Caixinhas em forma de palmeira com um dinossauro na frente"></span>
+        <h3>Caixinha em forma de palmeira</h3>
+        <button class="botao botao-linha botao-menor" type="button" data-peca="Caixinhas" aria-label="Quero uma assim: Caixinha em forma de palmeira">Quero uma assim</button>
+      </li>
+    </ul>
+  </section>
+
+  <section class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+    <div class="pedido-topo">
+      <h2 id="pedido-titulo">Monte o pedido.<br> A conversa já começa pronta.</h2>
+      <p>Só a peça é obrigatória. O que você ainda não souber, a gente combina no WhatsApp.</p>
+    </div>
+
+    <form id="form-pedido" novalidate autocomplete="off">
+      <fieldset class="pecas" aria-describedby="erro-pecas">
+        <legend>O que você quer para a festa?</legend>
+        <div class="pecas-lista" id="pecas-lista"></div>
+        <p class="erro" id="erro-pecas" role="alert"></p>
+      </fieldset>
+
+      <div class="pedido-corpo">
+        <div class="campos">
+          <label class="campo campo-largo"><span data-loja="Tema ou ocasião">Tema da festa</span>
+            <input type="text" data-campo="tema" data-exemplo-loja="Ex.: inauguração" maxlength="60" placeholder="Ex.: dinossauro" enterkeyhint="next">
+          </label>
+          <label class="campo" id="campo-nome"><span data-loja="Nome da loja">Nome de quem faz a festa</span>
+            <input type="text" data-campo="nome" data-exemplo-loja="Como está na fachada" maxlength="24" placeholder="Ex.: Nikolas" autocapitalize="words" enterkeyhint="next">
+          </label>
+          <label class="campo" id="campo-idade">Idade
+            <input type="number" data-campo="idade" min="1" max="120" inputmode="numeric" placeholder="Ex.: 1" enterkeyhint="next">
+          </label>
+          <div class="grupo-campo">
+            <label class="campo"><span data-loja="Data do evento">Data da festa</span>
+              <input type="date" data-campo="data" id="data" aria-describedby="erro-data">
+            </label>
+            <p class="erro" id="erro-data" role="alert"></p>
+          </div>
+          <label class="campo">Quantidade aproximada
+            <input type="text" data-campo="quantidade" data-exemplo-loja="Ex.: um arco e duas colunas" maxlength="40" placeholder="Ex.: 30 caixinhas" enterkeyhint="next">
+          </label>
+          <label class="campo campo-largo">Algum detalhe?
+            <textarea data-campo="detalhes" rows="3" maxlength="300" data-exemplo-loja="Cores da marca, medidas do espaço, ideias" placeholder="Cores, personagens, ideias que você viu"></textarea>
+          </label>
+        </div>
+
+        <aside class="recado" id="recado" aria-labelledby="recado-titulo">
+          <div class="recado-laco" id="recado-laco" aria-hidden="true"></div>
+          <h3 id="recado-titulo">Seu recado para a DM</h3>
+          <p class="balao" id="mensagem"></p>
+          <button class="botao botao-cheio" type="submit">Enviar pelo WhatsApp</button>
+          <p class="nota">O WhatsApp abre com o texto pronto, e você confere antes de enviar. Este site não guarda seus dados.</p>
+          <div class="depois" id="depois" hidden>
+            <p>O WhatsApp não abriu? Copie o recado e envie para <strong id="telefone"></strong>.</p>
+            <button class="botao botao-linha" type="button" id="copiar">Copiar recado</button>
+            <p id="copiado" role="status"></p>
+          </div>
+        </aside>
+      </div>
+    </form>
+  </section>
+
+  <section class="festas" id="festas" aria-labelledby="festas-titulo">
+    <div class="secao-topo">
+      <h2 id="festas-titulo">A festa inteira, montada.</h2>
+      <p>Painel, mesa e balões no tema que você escolher.</p>
+    </div>
+    <div class="festas-grade">
+      <figure class="festa-larga">
+        <img src="imagens/festa-noite-estrelada.jpg" width="1080" height="810" loading="lazy" alt="Decoração de 15 anos com painel inspirado em Noite Estrelada e balões azuis e amarelos">
+        <figcaption>Noite Estrelada, 15 anos</figcaption>
+      </figure>
+      <figure class="festa-alta">
+        <img src="imagens/festa-rosa-vermelha.jpg" width="900" height="1050" loading="lazy" alt="Mesa de bolo coberta de balões rosa e vermelhos com painel pink">
+        <figcaption>Balões rosa e vermelho</figcaption>
+      </figure>
+      <figure class="festa-meia">
+        <img src="imagens/festa-dino-baby.jpg" width="1080" height="810" loading="lazy" alt="Decoração Dino Baby com painel de dinossauros e balões azuis, laranja e verdes">
+        <figcaption>Dino Baby, 1 aninho</figcaption>
+      </figure>
+      <figure class="festa-meia">
+        <img src="imagens/festa-mesas.jpg" width="960" height="720" loading="lazy" alt="Mesas de convidados com toalhas coloridas e enfeites de balões">
+        <figcaption>Mesas dos convidados</figcaption>
+      </figure>
+    </div>
+    <button class="botao botao-claro" type="button" data-peca="Decoração da festa">Orçar minha decoração</button>
+  </section>
+
+  <section class="lojas" aria-labelledby="lojas-titulo">
+    <div class="lojas-texto">
+      <h2 id="lojas-titulo">Balões para a sua loja também.</h2>
+      <p>Decoração de frente de loja e de ações comerciais com balões nas cores da marca.</p>
+      <button class="botao" type="button" data-peca="Balões para loja">Orçar para minha loja</button>
+    </div>
+    <img src="imagens/loja-arco.jpg" width="720" height="900" loading="lazy" alt="Arco de balões azuis e amarelos em volta de um painel dentro de uma loja">
+    <img src="imagens/loja-quiosque.jpg" width="720" height="900" loading="lazy" alt="Colunas de balões dourados e prateados em um quiosque de shopping">
+  </section>
+
+  <section class="duvidas" id="duvidas" aria-labelledby="duvidas-titulo">
+    <h2 id="duvidas-titulo">Antes de pedir.</h2>
+    <div class="duvidas-lista" id="duvidas-lista"></div>
+  </section>
+
+  <section class="final" aria-labelledby="final-titulo">
+    <img src="imagens/logo.jpg" width="150" height="150" loading="lazy" alt="Logo DM Sonho Meu: papelaria personalizada e ornamentação de festa">
+    <h2 id="final-titulo">Vamos preparar a sua festa?</h2>
+    <p>Transformando ideias em momentos especiais.</p>
+    <div class="final-botoes">
+      <a class="botao botao-claro" href="#pedido">Montar meu pedido</a>
+      <a class="botao botao-contorno" data-whatsapp href="https://wa.me/5594984119255" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>Papelaria personalizada e ornamentação de festa em Marabá-PA</p>
+  <a data-whatsapp href="https://wa.me/5594984119255" target="_blank" rel="noopener">WhatsApp <span data-telefone>(94) 98411-9255</span></a>
+  <a data-instagram href="https://www.instagram.com/dm.sonhomeu/" target="_blank" rel="noopener">@dm.sonhomeu</a>
+  <span class="rodape-nome" aria-hidden="true">DM Sonho Meu</span>
+</footer>
+
+<a class="botao barra" id="barra" href="#pedido" hidden>Montar meu pedido</a>
+
+<script src="js/config.js"></script>
+<script src="js/pedido.js"></script>
+</body>
+</html>
